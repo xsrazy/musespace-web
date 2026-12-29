@@ -45,12 +45,10 @@ MuseSpace is an Android app for people who work with more than one Muse account.
 
 <table width="100%">
   <tr>
-    <td align="center" valign="top" width="50%"><img src="docs/screenshots/desktop.png" alt="MuseSpace website on desktop" width="100%"></td>
-    <td align="center" valign="top" width="50%"><img src="docs/screenshots/mobile.png" alt="MuseSpace website on mobile" width="100%"></td>
+    <td align="center" valign="top" width="100%"><img src="docs/screenshots/mobile.png" alt="MuseSpace website on mobile" width="100%"></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="50%"><strong>Desktop</strong></td>
-    <td align="center" valign="top" width="50%"><strong>Mobile</strong></td>
+    <td align="center" valign="top" width="100%"><strong>Mobile</strong></td>
   </tr>
 </table>
 
