@@ -89,6 +89,14 @@ h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;text-align:center;margin-top
 .tabs button[aria-selected="true"]{background:#008BF5;border-color:#008BF5;color:#fff;box-shadow:0 10px 24px rgba(0,139,245,.32)}
 .showcase{margin:36px auto 0;width:min(330px,86vw);position:relative}
 .showcase .phone img{transition:opacity .45s ease}
+
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:46px}
+.carousel::-webkit-scrollbar{display:none}
+.carousel .slide{flex:0 0 100%;scroll-snap-align:center}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#BFE2FD;cursor:pointer;padding:0;transition:all .25s}
+.dots button[aria-current="true"]{width:28px;background:#008BF5}
+.swipehint{text-align:center;color:#6B87A3;font-size:14px;margin-top:12px}
 .showcap{text-align:center;color:#46617E;margin-top:22px;font-size:16px;max-width:520px;margin-left:auto;margin-right:auto}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
 .step{background:rgba(255,255,255,.88);border:1px solid #DCEBF8;border-radius:24px;padding:30px}
@@ -167,21 +175,25 @@ footer{margin-top:96px;border-top:1px solid #DCEBF8;background:rgba(255,255,255,
 <section id="showcase" class="reveal">
 <p class="eyebrow">App Showcase</p>
 <h2>Built for the way you actually work.</h2>
-<div class="tabs" role="tablist" aria-label="App screens">
-<button role="tab" aria-selected="true" data-src="/assets/app-dashboard.png" data-cap="Dashboard: total tokens, active accounts, and usage across every account you manage." data-alt="MuseSpace dashboard screen">Dashboard</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-accounts.png" data-cap="Accounts: every account with its own session, token balance, and status." data-alt="MuseSpace accounts screen">Accounts</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-account-actions.png" data-cap="Account actions: edit name and email, labels, photo, pin, sleep, auto approve." data-alt="MuseSpace account actions screen">Account actions</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-add-account.png" data-cap="Add account: sign in to a new Muse account or import from backup." data-alt="MuseSpace add account screen">Add account</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-chat.png" data-cap="Chat: open any account and keep chatting in its own session." data-alt="MuseSpace chat screen">Chat</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-notifications.png" data-cap="Notifications: new messages, quota resets, and backup reminders." data-alt="MuseSpace notifications screen">Notifications</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-reset-schedule.png" data-cap="Reset schedule: 5.301T across 171 accounts, reset dates at a glance." data-alt="MuseSpace reset schedule screen">Reset schedule</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-backup.png" data-cap="Backup: export accounts, with optional password encrypted sessions included." data-alt="MuseSpace backup screen">Backup</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-backup-files.png" data-cap="Backup files: search, import, share, rename, and manage backups." data-alt="MuseSpace backup files screen">Backup files</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-auto-approve.png" data-cap="Auto approve: off by default per account, sensitive categories stay manual." data-alt="MuseSpace auto approve screen">Auto approve</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-settings.png" data-cap="Settings: notifications, security, app state, data, and help." data-alt="MuseSpace settings screen">Settings</button>
-<button role="tab" aria-selected="false" data-src="/assets/app-security.png" data-cap="Security: app PIN, biometric unlock, auto lock, and privacy mode." data-alt="MuseSpace security screen">Security</button>
+<div class="tabs" role="tablist" aria-label="App sections">
+<button role="tab" aria-selected="true" data-group="0">Dashboard</button><button role="tab" aria-selected="false" data-group="1">Accounts</button><button role="tab" aria-selected="false" data-group="2">Backup</button><button role="tab" aria-selected="false" data-group="3">Settings</button>
 </div>
-<div class="showcase"><div class="phone"><img id="showImg" src="/assets/app-dashboard.png" alt="MuseSpace dashboard screen" width="1080" height="2460"></div></div>
+<div class="showcase"><div class="phone"><div class="carousel" id="showTrack">
+<div class="slide" data-group="0" data-cap="Dashboard: total tokens, active accounts, and usage across every account you manage."><img src="/assets/app-dashboard.png" alt="MuseSpace dashboard screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="0" data-cap="Notifications: new messages, quota resets, and backup reminders."><img src="/assets/app-notifications.png" alt="MuseSpace notifications screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="0" data-cap="Quota reset schedule: every account and its reset date, sorted soonest first."><img src="/assets/app-reset-schedule.png" alt="MuseSpace quota reset schedule screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="1" data-cap="Accounts: every account with its own session, token balance, and status."><img src="/assets/app-accounts.png" alt="MuseSpace accounts screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="1" data-cap="Account actions: pin, labels, sleep, sync, photo, auto approve, edit name and email."><img src="/assets/app-account-actions.png" alt="MuseSpace account actions screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="1" data-cap="Add account: sign in to a new Muse account or import from backup."><img src="/assets/app-add-account.png" alt="MuseSpace add account screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="1" data-cap="Chat: open any account and switch between accounts without signing out."><img src="/assets/app-chat.png" alt="MuseSpace chat screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="1" data-cap="Auto approve: off by default per account, sensitive categories stay locked."><img src="/assets/app-auto-approve.png" alt="MuseSpace auto approve screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="2" data-cap="Backup: export accounts, with optional password encrypted sessions included."><img src="/assets/app-backup.png" alt="MuseSpace backup screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="2" data-cap="Backup files: search, import, share, rename, and manage backups."><img src="/assets/app-backup-files.png" alt="MuseSpace backup files screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="3" data-cap="Settings: notifications, security, data, app state, and help."><img src="/assets/app-settings.png" alt="MuseSpace settings screen" width="1080" height="2460" loading="lazy"></div>
+<div class="slide" data-group="3" data-cap="Security: app PIN, biometrics, and auto lock."><img src="/assets/app-security.png" alt="MuseSpace security screen" width="1080" height="2460" loading="lazy"></div>
+</div></div></div>
+<div class="dots" id="showDots" aria-label="Screens in this section"></div>
+<p class="swipehint">Swipe to see every screen in this section.</p>
 <p class="showcap" id="showCap">Dashboard: total tokens, active accounts, and usage across every account you manage.</p>
 </section>
 
@@ -238,8 +250,14 @@ footer{margin-top:96px;border-top:1px solid #DCEBF8;background:rgba(255,255,255,
 </footer>
 <script>
 document.documentElement.classList.add('js');
-var tabs=document.querySelectorAll('.tabs button'),img=document.getElementById('showImg'),cap=document.getElementById('showCap');
-tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');img.style.opacity='0';setTimeout(function(){img.src=b.dataset.src;img.alt=b.dataset.alt;cap.textContent=b.dataset.cap;img.onload=function(){img.style.opacity='1'};setTimeout(function(){img.style.opacity='1'},350)},220)})});
+var tabs=document.querySelectorAll('.tabs button'),track=document.getElementById('showTrack'),cap=document.getElementById('showCap'),dots=document.getElementById('showDots'),slides=[].slice.call(track.children),group=0;
+function visible(){return slides.filter(function(sl){return +sl.dataset.group===group})}
+function buildDots(){dots.innerHTML='';visible().forEach(function(sl,i){var d=document.createElement('button');d.setAttribute('aria-label','Screen '+(i+1));d.addEventListener('click',function(){track.scrollTo({left:sl.offsetLeft,behavior:'smooth'})});dots.appendChild(d)});sync()}
+function sync(){var v=visible(),mid=track.scrollLeft+track.clientWidth/2,cur=v[0];v.forEach(function(sl){if(Math.abs(sl.offsetLeft+sl.clientWidth/2-mid)<Math.abs(cur.offsetLeft+cur.clientWidth/2-mid))cur=sl});cap.textContent=cur.dataset.cap;[].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',v[i]===cur?'true':'false')})}
+function setGroup(g){group=g;tabs.forEach(function(x){x.setAttribute('aria-selected',+x.dataset.group===g?'true':'false')});slides.forEach(function(sl){sl.style.display=+sl.dataset.group===g?'':'none'});track.scrollLeft=0;buildDots()}
+tabs.forEach(function(b){b.addEventListener('click',function(){setGroup(+b.dataset.group)})});
+track.addEventListener('scroll',function(){requestAnimationFrame(sync)},{passive:true});
+setGroup(0);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
