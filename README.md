@@ -24,7 +24,7 @@ The official website for [MuseSpace](https://musespace.tech), the Android app th
 | --- | --- |
 | <img src="docs/screenshots/desktop.png" alt="MuseSpace website on desktop" width="100%"> | <img src="docs/screenshots/mobile.png" alt="MuseSpace website on mobile" width="100%"> |
 
-Real MuseSpace 1.6.0 app screenshots (account names blurred for privacy):
+MuseSpace 1.6.0 app screens rendered from the app code with example account data:
 
 | Dashboard | Accounts | Backup |
 | --- | --- | --- |
