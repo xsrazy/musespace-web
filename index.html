@@ -9,7 +9,7 @@
 <meta name="author" content="MuseSpace">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://musespace.tech/">
-<meta name="theme-color" content="#006FFD">
+<meta name="theme-color" content="#FAFAF8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MuseSpace">
 <meta property="og:title" content="MuseSpace - All your Muse accounts. One app.">
@@ -34,143 +34,151 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F8FAFF;color:#0F172A;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(248,250,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #E2E8F0;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.02em;min-width:0}
-.brand img{width:38px;height:38px;border-radius:10px;flex:none}
-.links{display:flex;align-items:center;gap:6px}
-.links a{padding:10px 14px;border-radius:99px;font-size:15px;font-weight:600;color:#334155;white-space:nowrap}
-.links a:hover{background:#EAF2FF;color:#006FFD}
-.links a.cta{background:#006FFD;color:#fff;margin-left:6px}
-.links a.cta:hover{background:#0059D6}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 64px}
-.eyebrow{display:inline-block;background:#EAF2FF;color:#006FFD;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;margin-bottom:20px}
-h1{font-size:56px;line-height:1.06;letter-spacing:-.03em;font-weight:800}
-h1 .blue{color:#006FFD}
-.lead{margin-top:20px;font-size:19px;color:#475569;max-width:520px}
-.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:#006FFD;color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:14px;min-height:52px}
-.btn:hover{background:#0059D6}
-.btn.ghost{background:#fff;color:#0F172A;border:1px solid #CBD5E1}
-.btn.ghost:hover{border-color:#006FFD;color:#006FFD}
-.note{margin-top:16px;font-size:14px;color:#64748B}
-.phone-wrap{display:flex;justify-content:center}
-.logo-card{background:#fff;border:1px solid #E2E8F0;border-radius:32px;padding:52px 64px;text-align:center;box-shadow:0 24px 48px rgba(15,23,42,.10)}
-.logo-card img{width:min(220px,60vw);height:auto;border-radius:48px}
-.logo-card b{display:block;font-size:28px;letter-spacing:-.02em;margin-top:24px}
-.logo-card span{color:#64748B;font-size:15px}
-.shot{width:min(320px,100%);background:#0F172A;border-radius:42px;padding:10px;box-shadow:0 30px 60px rgba(15,23,42,.22)}
-.shot img{display:block;width:100%;height:auto;border-radius:34px}
-.phone{width:min(330px,100%);background:#0F172A;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(15,23,42,.22)}
-.screen{background:#F8FAFF;border-radius:32px;padding:22px 18px 26px;overflow:hidden}
-.screen .top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.screen .top img{width:34px;height:34px;border-radius:9px}
-.screen .top b{font-size:17px}
-.screen .top span{display:block;font-size:12px;color:#64748B;font-weight:500}
-.total{background:#006FFD;color:#fff;border-radius:18px;padding:18px;margin-bottom:16px}
-.total small{font-size:12px;opacity:.85;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.total b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:2px}
-.total span{font-size:13px;opacity:.9}
-.acct{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 16px;margin-bottom:10px}
-.acct .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.acct b{font-size:15px}
-.badge{background:#DCFCE7;color:#15803D;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
-.acct p{font-size:12.5px;color:#64748B;margin-top:3px}
-.bar{height:6px;background:#E2E8F0;border-radius:99px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:#006FFD;border-radius:99px}
-section{padding:64px 0}
-.sec-head{max-width:640px;margin-bottom:36px}
-.sec-head h2{font-size:36px;letter-spacing:-.025em;line-height:1.15}
-.sec-head p{margin-top:12px;color:#475569;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:28px}
-.card .ic{width:46px;height:46px;border-radius:13px;background:#EAF2FF;color:#006FFD;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:16px}
-.card h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
-.card p{color:#475569;font-size:15.5px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.shots figure{background:#0F172A;border-radius:36px;padding:8px}
-.shots img{display:block;width:100%;height:auto;border-radius:30px}
-.shots figcaption{color:#fff;text-align:center;font-weight:700;font-size:14px;padding:12px 0 8px}
-@media(max-width:640px){.shots{grid-template-columns:1fr;max-width:320px;margin:0 auto}}
-.download{background:#0F172A;color:#fff;border-radius:28px;padding:52px;text-align:center}
-.download h2{font-size:34px;letter-spacing:-.025em}
-.download p{color:#CBD5E1;margin:14px auto 28px;max-width:520px;font-size:16.5px}
-.download .meta{margin-top:18px;font-size:13.5px;color:#94A3B8}
-footer{border-top:1px solid #E2E8F0;padding:44px 0 52px;margin-top:8px}
-.foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
-.foot .brand{font-size:18px}
-.foot p{color:#64748B;font-size:14px;margin-top:10px;max-width:380px}
-.foot a.mail{color:#006FFD;font-weight:600}
-.supported{text-align:right}
-.supported span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px}
-.supported img{height:34px;width:auto;max-width:100%}
-.legal{margin-top:36px;padding-top:22px;border-top:1px solid #E2E8F0;color:#94A3B8;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding:48px 0 44px;gap:40px}h1{font-size:42px}.lead{max-width:none}}
-@media(max-width:640px){.wrap{padding:0 18px}.links a{padding:9px 10px;font-size:14px}.links a.hide-m{display:none}h1{font-size:36px}.lead{font-size:17px}.grid{grid-template-columns:1fr}section{padding:44px 0}.sec-head h2{font-size:29px}.download{padding:36px 22px;border-radius:22px}.download h2{font-size:27px}.supported{text-align:left}.btn{width:100%;justify-content:center}.download .btn{width:auto}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#FAFAF8;color:#16181D;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#008BF5;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid #E4E2DC}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:#16181D;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:8px}
+.links{display:flex;gap:28px;font-size:15px}
+.links a{color:#3C4048}
+.links a:hover{color:#16181D;text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 300px;gap:72px;padding:76px 0 72px;align-items:start}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A7E87;margin-bottom:22px}
+h1{font-size:52px;line-height:1.12;letter-spacing:-.025em;font-weight:700;max-width:560px}
+.lead{margin-top:24px;font-size:19px;color:#3C4048;max-width:540px}
+.lead + .lead{margin-top:14px}
+.actions{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.btn{display:inline-block;background:#008BF5;color:#fff;font-weight:600;font-size:16px;padding:13px 26px;border-radius:6px}
+.btn:hover{background:#0077D6;text-decoration:none}
+.meta-line{font-size:14px;color:#7A7E87}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid #E4E2DC;border-radius:4px;background:#fff}
+figcaption{font-size:13px;color:#7A7E87;margin-top:10px}
+section{border-top:1px solid #E4E2DC;padding:64px 0}
+h2{font-size:30px;letter-spacing:-.02em;line-height:1.2;font-weight:700}
+.sec-intro{margin-top:12px;color:#3C4048;max-width:600px}
+.features{margin-top:44px}
+.feature{display:grid;grid-template-columns:64px 240px 1fr;gap:24px;padding:26px 0;border-top:1px solid #E4E2DC}
+.feature:last-child{border-bottom:1px solid #E4E2DC}
+.feature .num{font-size:14px;color:#7A7E87;font-variant-numeric:tabular-nums;padding-top:3px}
+.feature h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.feature p{color:#3C4048;max-width:560px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+.download-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.specs{margin-top:26px;font-size:15px;color:#3C4048}
+.specs div{display:flex;gap:16px;padding:8px 0;border-top:1px solid #E4E2DC;max-width:480px}
+.specs dt{width:130px;flex:none;color:#7A7E87}
+footer{border-top:1px solid #E4E2DC;padding:48px 0 56px}
+.foot{display:flex;flex-wrap:wrap;gap:36px;justify-content:space-between;align-items:flex-start}
+.foot p{color:#3C4048;font-size:15px;margin-top:12px;max-width:400px}
+.supported span{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A7E87;margin-bottom:12px}
+.supported img{height:32px;width:auto;max-width:100%}
+.legal{margin-top:44px;padding-top:20px;border-top:1px solid #E4E2DC;color:#7A7E87;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:48px;padding:56px 0}
+  .hero figure.shot{max-width:300px}
+  h1{font-size:42px}
+  .feature{grid-template-columns:44px 1fr;gap:8px 16px}
+  .feature p{grid-column:2}
+  .download-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .links{gap:18px;font-size:14.5px}
+  .links a.hide-m{display:none}
+  h1{font-size:36px}
+  .lead{font-size:17.5px}
+  section{padding:48px 0}
+  h2{font-size:26px}
+  .shots{grid-template-columns:1fr;max-width:300px}
+  .btn{width:100%;text-align:center}
+  .actions{gap:14px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img src="/assets/logo.png" alt="MuseSpace logo" width="38" height="38">MuseSpace</a>
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="MuseSpace logo" width="34" height="34">MuseSpace</a>
     <nav class="links" aria-label="Main">
       <a href="#features" class="hide-m">Features</a>
+      <a href="#screenshots" class="hide-m">Screens</a>
       <a href="#download">Download</a>
-      <a href="#support" class="hide-m">Support</a>
-      <a class="cta" href="#download">Get the app</a>
+      <a href="#support">Support</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <div class="hero">
     <div>
-      <span class="eyebrow">Android app &middot; Version 1.6.0</span>
-      <h1>All your Muse accounts. <span class="blue">One app.</span></h1>
-      <p class="lead">MuseSpace keeps every Muse account you use in a single Android app. Switch accounts in one tap, watch token balances and reset times at a glance, and back up your sessions so a new phone never means starting over.</p>
+      <p class="kicker">Android app &middot; Version 1.6.0</p>
+      <h1>All your Muse accounts in one app.</h1>
+      <p class="lead">MuseSpace is an Android app for people who work with more than one Muse account. Sign in to each account once, then open any of them without signing out and back in.</p>
+      <p class="lead">Each account keeps its own session. The dashboard shows the token balance and reset date for every account, and the combined total across all of them.</p>
       <div class="actions">
         <a class="btn" href="/MuseSpace-v1.6.0.apk" download>Download for Android</a>
-        <a class="btn ghost" href="#features">See features</a>
+        <span class="meta-line">APK, version 1.6.0</span>
       </div>
-      <p class="note">Free APK download. Each account keeps its own separate session.</p>
     </div>
-    <div class="phone-wrap">
-      <figure class="shot">
-        <img src="/assets/app-dashboard.png" alt="MuseSpace app dashboard on Android showing total accounts, total token, and reset date" width="1080" height="2460" loading="eager">
-      </figure>
-    </div>
+    <figure class="shot">
+      <img src="/assets/app-dashboard.png" alt="MuseSpace dashboard showing 171 accounts and a combined total of 5.301T tokens" width="1080" height="2460" loading="eager">
+      <figcaption>The dashboard. Screens on this page are rendered from the app code with example account data.</figcaption>
+    </figure>
   </div>
+
   <section id="features">
-    <div class="sec-head">
-      <h2>Built for people who run more than one Muse</h2>
-      <p>Every account stays signed in with its own session, so switching is instant and nothing gets mixed up.</p>
-    </div>
-    <div class="grid">
-      <article class="card"><div class="ic">M</div><h3>Multi account</h3><p>Add your Muse accounts once and open the chat for any of them without signing out and back in. Pinned, active, sleeping, and signed-out accounts are grouped so you always know where things stand.</p></article>
-      <article class="card"><div class="ic">T</div><h3>Token tracking</h3><p>See each account's token balance, the combined total across all accounts, and when balances reset. A daily refresh keeps the numbers current, and usage is measured from real balance snapshots.</p></article>
-      <article class="card"><div class="ic">B</div><h3>Backup and restore</h3><p>Export your accounts to a backup file and import them on another device. You can include sessions in the backup, protected with a password and strong encryption, so your accounts arrive ready to use.</p></article>
-      <article class="card"><div class="ic">A</div><h3>Auto approve</h3><p>Optionally let MuseSpace approve routine permission cards for you, per account. It is off by default, sensitive actions stay locked until you enable them yourself, and every decision is logged.</p></article>
+    <h2>What it does</h2>
+    <p class="sec-intro">Four things, done plainly. Nothing in the app asks you to hand your accounts to a server: sessions stay on your phone.</p>
+    <div class="features">
+      <article class="feature">
+        <span class="num">01</span>
+        <h3>Many accounts, separate sessions</h3>
+        <p>Add each Muse account once. Every account has its own cookies and storage, so accounts never overwrite each other. The account list groups them as pinned, active, asleep, or signed out, with search, labels, and photos to tell them apart.</p>
+      </article>
+      <article class="feature">
+        <span class="num">02</span>
+        <h3>Token balances and reset dates</h3>
+        <p>Each account shows its remaining token balance and when it resets. Balances refresh once a day at 07:00 on your device, and again when you sign in or import a backup. Usage figures come from balance snapshots taken by the app, never from guesses.</p>
+      </article>
+      <article class="feature">
+        <span class="num">03</span>
+        <h3>Backup you can move</h3>
+        <p>Export your accounts to a single backup file and import it on another phone. If you tick Include sessions, the sessions travel inside the backup, encrypted with a password you set, so the new phone comes back signed in. Leave it unticked and the backup holds account details only.</p>
+      </article>
+      <article class="feature">
+        <span class="num">04</span>
+        <h3>Auto approve, off unless you turn it on</h3>
+        <p>For accounts you choose, MuseSpace can approve routine permission cards on its own. It is off by default for every account, sensitive categories stay locked until you enable them yourself, and each decision is written to a log you can read.</p>
+      </article>
     </div>
   </section>
+
   <section id="screenshots">
-    <div class="sec-head">
-      <h2>Screens from the app</h2>
-      <p>MuseSpace 1.6.0 screens rendered from the app code with example account data.</p>
-    </div>
+    <h2>Screens</h2>
+    <p class="sec-intro">Dashboard, account list, and backup, as they look in version 1.6.0.</p>
     <div class="shots">
-      <figure><img src="/assets/app-dashboard.png" alt="MuseSpace dashboard" loading="lazy"><figcaption>Dashboard</figcaption></figure>
-      <figure><img src="/assets/app-accounts.png" alt="MuseSpace account list" loading="lazy"><figcaption>Accounts</figcaption></figure>
-      <figure><img src="/assets/app-backup.png" alt="MuseSpace backup screen" loading="lazy"><figcaption>Backup</figcaption></figure>
+      <figure class="shot"><img src="/assets/app-dashboard.png" alt="MuseSpace dashboard" width="1080" height="2460" loading="lazy"><figcaption>Dashboard</figcaption></figure>
+      <figure class="shot"><img src="/assets/app-accounts.png" alt="MuseSpace account list with per-account token balances" width="1080" height="2460" loading="lazy"><figcaption>Accounts</figcaption></figure>
+      <figure class="shot"><img src="/assets/app-backup.png" alt="MuseSpace backup screen with the Include sessions option" width="1080" height="2460" loading="lazy"><figcaption>Backup</figcaption></figure>
     </div>
   </section>
+
   <section id="download">
-    <div class="download">
-      <h2>Download MuseSpace 1.6.0</h2>
-      <p>Get the Android app and bring all your Muse accounts together. Install the APK, sign in to each account once, and MuseSpace keeps them organized from there.</p>
+    <div class="download-grid">
+      <div>
+        <h2>Download</h2>
+        <p class="sec-intro">MuseSpace is distributed as an APK from this site. Install it, sign in to each account once, and the app keeps them organized from there.</p>
+        <dl class="specs">
+          <div><dt>Version</dt><dd>1.6.0</dd></div>
+          <div><dt>Platform</dt><dd>Android</dd></div>
+          <div><dt>Package</dt><dd>tech.musespace.app</dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/xsrazy/musespace-android">github.com/xsrazy/musespace-android</a></dd></div>
+        </dl>
+      </div>
       <a class="btn" href="/MuseSpace-v1.6.0.apk" download>Download APK</a>
-      <p class="meta">Android &middot; Version 1.6.0 &middot; Package tech.musespace.app</p>
     </div>
   </section>
 </main>
@@ -178,8 +186,8 @@ footer{border-top:1px solid #E2E8F0;padding:44px 0 52px;margin-top:8px}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="/"><img src="/assets/logo.png" alt="MuseSpace logo" width="38" height="38">MuseSpace</a>
-        <p>Questions or feedback? Email <a class="mail" href="mailto:email@musespace.tech">email@musespace.tech</a> and we will get back to you.</p>
+        <a class="brand" href="/"><img src="/assets/logo.png" alt="MuseSpace logo" width="34" height="34">MuseSpace</a>
+        <p>Questions, bugs, or feedback: <a href="mailto:email@musespace.tech">email@musespace.tech</a></p>
       </div>
       <div class="supported">
         <span>Supported by</span>
@@ -187,7 +195,7 @@ footer{border-top:1px solid #E2E8F0;padding:44px 0 52px;margin-top:8px}
       </div>
     </div>
     <div class="legal">
-      <span>&copy; 2026 MuseSpace. All rights reserved.</span>
+      <span>&copy; 2026 MuseSpace</span>
       <span>MuseSpace is an independent product and is not affiliated with Meta.</span>
     </div>
   </div>
