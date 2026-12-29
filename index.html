@@ -80,7 +80,7 @@ h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;text-align:center;margin-top
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,80,160,.12)}
 .card.wide{grid-column:span 4}.card.half{grid-column:span 3}.card.third{grid-column:span 2}
 .icon{width:48px;height:48px;border-radius:14px;background:#E7F3FF;color:#008BF5;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.icon svg{width:24px;height:24px}
+.icon svg{width:24px;height:24px;overflow:visible;flex:none}
 .card h3{font-size:20px;font-weight:800}
 .card p{color:#46617E;margin-top:9px;font-size:15.5px}
 .card .stat{font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;font-weight:800;color:#008BF5;letter-spacing:-.02em}
@@ -149,7 +149,7 @@ footer{margin-top:96px;border-top:1px solid #DCEBF8;background:rgba(255,255,255,
 <p class="eyebrow">Features</p>
 <h2>Everything you need. Nothing you don't.</h2>
 <div class="bento">
-<div class="card wide"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 8h2a3 3 0 0 1 3 3v8"/></svg></div>
+<div class="card wide"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
 <h3>Multi account, one tap apart</h3><p>Add every Muse account you use and switch between them instantly. Each account keeps its own isolated session, pinned favorites stay on top, and dead sessions are marked honestly, never guessed.</p></div>
 <div class="card half"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
 <h3>Backup and restore</h3><p>Export your accounts, and optionally include sessions encrypted with your password. Restore on a new phone and pick up right where you left off.</p></div>
@@ -180,7 +180,7 @@ footer{margin-top:96px;border-top:1px solid #DCEBF8;background:rgba(255,255,255,
 <p class="eyebrow">How It Works</p>
 <h2>Up and running in minutes.</h2>
 <div class="steps">
-<div class="step"><div class="num">1</div><h3>Install the APK</h3><p>Get MuseSpace 1.6.0 for Android from this page and verify the SHA-256 if you like.</p></div>
+<div class="step"><div class="num">1</div><h3>Install the APK</h3><p>Get MuseSpace 1.6.0 for Android from this page.</p></div>
 <div class="step"><div class="num">2</div><h3>Add your accounts</h3><p>Sign in to each Muse account once. Every session stays separate on your device.</p></div>
 <div class="step"><div class="num">3</div><h3>Switch and monitor</h3><p>Jump between accounts in one tap and watch balances and reset times from the dashboard.</p></div>
 </div>
@@ -214,7 +214,7 @@ footer{margin-top:96px;border-top:1px solid #DCEBF8;background:rgba(255,255,255,
 <details><summary>Is MuseSpace an official Muse app?</summary><p>No. MuseSpace is an independent Android app for people who use multiple Muse accounts. It is not affiliated with Meta.</p></details>
 <details><summary>How many accounts can I add?</summary><p>As many as you use. The dashboard totals tokens across all of them and each account keeps its own session and status.</p></details>
 <details><summary>Are my sessions sent anywhere?</summary><p>Sessions stay in the app on your phone. The only export is a backup file you create yourself, and including sessions in it is optional and password encrypted.</p></details>
-<details><summary>Why an APK instead of an app store?</summary><p>MuseSpace ships directly as an APK from this site and its GitHub releases. The SHA-256 on this page lets you verify the file you got.</p></details>
+<details><summary>Why an APK instead of an app store?</summary><p>MuseSpace ships directly as an APK from this site and its GitHub releases.</p></details>
 <details><summary>What does auto approve do?</summary><p>When you enable it for an account, trusted sites can skip routine approval cards. It is off by default and sensitive actions stay locked until you turn them on per account.</p></details>
 </div>
 </section>
@@ -231,7 +231,6 @@ footer{margin-top:96px;border-top:1px solid #DCEBF8;background:rgba(255,255,255,
 document.documentElement.classList.add('js');
 var tabs=document.querySelectorAll('.tabs button'),img=document.getElementById('showImg'),cap=document.getElementById('showCap');
 tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');img.style.opacity='0';setTimeout(function(){img.src=b.dataset.src;img.alt=b.dataset.alt;cap.textContent=b.dataset.cap;img.onload=function(){img.style.opacity='1'};setTimeout(function(){img.style.opacity='1'},350)},220)})});
-document.getElementById('copySha').addEventListener('click',function(){var t=document.getElementById('sha').textContent,b=this;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)})}});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
