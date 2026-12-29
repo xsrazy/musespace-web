@@ -1,0 +1,4 @@
+hidden_files/
+.vercel/
+.DS_Store
+*.apk

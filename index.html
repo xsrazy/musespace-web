@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuseSpace - All your Muse accounts. One app.</title>
+<meta name="description" content="MuseSpace is an Android app to manage many Muse AI accounts in one place: switch accounts, track token balances and reset times, back up and restore sessions, and control auto approve per account.">
+<meta name="keywords" content="MuseSpace, Muse accounts, multi account manager, token tracking, Android app, session backup, auto approve">
+<meta name="author" content="MuseSpace">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://musespace.tech/">
+<meta name="theme-color" content="#006FFD">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MuseSpace">
+<meta property="og:title" content="MuseSpace - All your Muse accounts. One app.">
+<meta property="og:description" content="Manage many Muse AI accounts from one Android app: switch accounts, track token balances and reset times, and back up your sessions.">
+<meta property="og:url" content="https://musespace.tech/">
+<meta property="og:image" content="https://musespace.tech/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MuseSpace logo with the headline All your Muse accounts. One app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MuseSpace - All your Muse accounts. One app.">
+<meta name="twitter:description" content="Manage many Muse AI accounts from one Android app: switch accounts, track token balances and reset times, and back up your sessions.">
+<meta name="twitter:image" content="https://musespace.tech/assets/og-image.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"MuseSpace","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","softwareVersion":"1.6.0","url":"https://musespace.tech/","downloadUrl":"https://musespace.tech/MuseSpace-v1.6.0.apk","image":"https://musespace.tech/assets/og-image.png","description":"Android app to manage many Muse AI accounts in one place: switch accounts, track token balances and reset times, back up and restore sessions, and control auto approve per account.","author":{"@type":"Organization","name":"MuseSpace","url":"https://musespace.tech/","email":"email@musespace.tech"}},{"@type":"Organization","name":"MuseSpace","url":"https://musespace.tech/","logo":"https://musespace.tech/assets/logo.png","email":"email@musespace.tech"}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F8FAFF;color:#0F172A;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(248,250,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #E2E8F0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.02em;min-width:0}
+.brand img{width:38px;height:38px;border-radius:10px;flex:none}
+.links{display:flex;align-items:center;gap:6px}
+.links a{padding:10px 14px;border-radius:99px;font-size:15px;font-weight:600;color:#334155;white-space:nowrap}
+.links a:hover{background:#EAF2FF;color:#006FFD}
+.links a.cta{background:#006FFD;color:#fff;margin-left:6px}
+.links a.cta:hover{background:#0059D6}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 64px}
+.eyebrow{display:inline-block;background:#EAF2FF;color:#006FFD;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;margin-bottom:20px}
+h1{font-size:56px;line-height:1.06;letter-spacing:-.03em;font-weight:800}
+h1 .blue{color:#006FFD}
+.lead{margin-top:20px;font-size:19px;color:#475569;max-width:520px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:#006FFD;color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:14px;min-height:52px}
+.btn:hover{background:#0059D6}
+.btn.ghost{background:#fff;color:#0F172A;border:1px solid #CBD5E1}
+.btn.ghost:hover{border-color:#006FFD;color:#006FFD}
+.note{margin-top:16px;font-size:14px;color:#64748B}
+.phone-wrap{display:flex;justify-content:center}
+.logo-card{background:#fff;border:1px solid #E2E8F0;border-radius:32px;padding:52px 64px;text-align:center;box-shadow:0 24px 48px rgba(15,23,42,.10)}
+.logo-card img{width:min(220px,60vw);height:auto;border-radius:48px}
+.logo-card b{display:block;font-size:28px;letter-spacing:-.02em;margin-top:24px}
+.logo-card span{color:#64748B;font-size:15px}
+.shot{width:min(320px,100%);background:#0F172A;border-radius:42px;padding:10px;box-shadow:0 30px 60px rgba(15,23,42,.22)}
+.shot img{display:block;width:100%;height:auto;border-radius:34px}
+.phone{width:min(330px,100%);background:#0F172A;border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(15,23,42,.22)}
+.screen{background:#F8FAFF;border-radius:32px;padding:22px 18px 26px;overflow:hidden}
+.screen .top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.screen .top img{width:34px;height:34px;border-radius:9px}
+.screen .top b{font-size:17px}
+.screen .top span{display:block;font-size:12px;color:#64748B;font-weight:500}
+.total{background:#006FFD;color:#fff;border-radius:18px;padding:18px;margin-bottom:16px}
+.total small{font-size:12px;opacity:.85;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.total b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:2px}
+.total span{font-size:13px;opacity:.9}
+.acct{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.acct .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acct b{font-size:15px}
+.badge{background:#DCFCE7;color:#15803D;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.acct p{font-size:12.5px;color:#64748B;margin-top:3px}
+.bar{height:6px;background:#E2E8F0;border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#006FFD;border-radius:99px}
+section{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-head h2{font-size:36px;letter-spacing:-.025em;line-height:1.15}
+.sec-head p{margin-top:12px;color:#475569;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:28px}
+.card .ic{width:46px;height:46px;border-radius:13px;background:#EAF2FF;color:#006FFD;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:16px}
+.card h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:#475569;font-size:15.5px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shots figure{background:#0F172A;border-radius:36px;padding:8px}
+.shots img{display:block;width:100%;height:auto;border-radius:30px}
+.shots figcaption{color:#fff;text-align:center;font-weight:700;font-size:14px;padding:12px 0 8px}
+@media(max-width:640px){.shots{grid-template-columns:1fr;max-width:320px;margin:0 auto}}
+.download{background:#0F172A;color:#fff;border-radius:28px;padding:52px;text-align:center}
+.download h2{font-size:34px;letter-spacing:-.025em}
+.download p{color:#CBD5E1;margin:14px auto 28px;max-width:520px;font-size:16.5px}
+.download .meta{margin-top:18px;font-size:13.5px;color:#94A3B8}
+footer{border-top:1px solid #E2E8F0;padding:44px 0 52px;margin-top:8px}
+.foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+.foot .brand{font-size:18px}
+.foot p{color:#64748B;font-size:14px;margin-top:10px;max-width:380px}
+.foot a.mail{color:#006FFD;font-weight:600}
+.supported{text-align:right}
+.supported span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px}
+.supported img{height:34px;width:auto;max-width:100%}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid #E2E8F0;color:#94A3B8;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:48px 0 44px;gap:40px}h1{font-size:42px}.lead{max-width:none}}
+@media(max-width:640px){.wrap{padding:0 18px}.links a{padding:9px 10px;font-size:14px}.links a.hide-m{display:none}h1{font-size:36px}.lead{font-size:17px}.grid{grid-template-columns:1fr}section{padding:44px 0}.sec-head h2{font-size:29px}.download{padding:36px 22px;border-radius:22px}.download h2{font-size:27px}.supported{text-align:left}.btn{width:100%;justify-content:center}.download .btn{width:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="MuseSpace logo" width="38" height="38">MuseSpace</a>
+    <nav class="links" aria-label="Main">
+      <a href="#features" class="hide-m">Features</a>
+      <a href="#download">Download</a>
+      <a href="#support" class="hide-m">Support</a>
+      <a class="cta" href="#download">Get the app</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Android app &middot; Version 1.6.0</span>
+      <h1>All your Muse accounts. <span class="blue">One app.</span></h1>
+      <p class="lead">MuseSpace keeps every Muse account you use in a single Android app. Switch accounts in one tap, watch token balances and reset times at a glance, and back up your sessions so a new phone never means starting over.</p>
+      <div class="actions">
+        <a class="btn" href="/MuseSpace-v1.6.0.apk" download>Download for Android</a>
+        <a class="btn ghost" href="#features">See features</a>
+      </div>
+      <p class="note">Free APK download. Each account keeps its own separate session.</p>
+    </div>
+    <div class="phone-wrap">
+      <figure class="shot">
+        <img src="/assets/app-dashboard.png" alt="MuseSpace app dashboard on Android showing total accounts, total token, and reset date" width="720" height="1600" loading="eager">
+      </figure>
+    </div>
+  </div>
+  <section id="features">
+    <div class="sec-head">
+      <h2>Built for people who run more than one Muse</h2>
+      <p>Every account stays signed in with its own session, so switching is instant and nothing gets mixed up.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="ic">M</div><h3>Multi account</h3><p>Add your Muse accounts once and open the chat for any of them without signing out and back in. Pinned, active, sleeping, and signed-out accounts are grouped so you always know where things stand.</p></article>
+      <article class="card"><div class="ic">T</div><h3>Token tracking</h3><p>See each account's token balance, the combined total across all accounts, and when balances reset. A daily refresh keeps the numbers current, and usage is measured from real balance snapshots.</p></article>
+      <article class="card"><div class="ic">B</div><h3>Backup and restore</h3><p>Export your accounts to a backup file and import them on another device. You can include sessions in the backup, protected with a password and strong encryption, so your accounts arrive ready to use.</p></article>
+      <article class="card"><div class="ic">A</div><h3>Auto approve</h3><p>Optionally let MuseSpace approve routine permission cards for you, per account. It is off by default, sensitive actions stay locked until you enable them yourself, and every decision is logged.</p></article>
+    </div>
+  </section>
+  <section id="screenshots">
+    <div class="sec-head">
+      <h2>Real screens from the app</h2>
+      <p>Actual MuseSpace 1.6.0 screenshots. Account names are blurred for privacy.</p>
+    </div>
+    <div class="shots">
+      <figure><img src="/assets/app-dashboard.png" alt="MuseSpace dashboard" loading="lazy"><figcaption>Dashboard</figcaption></figure>
+      <figure><img src="/assets/app-accounts.png" alt="MuseSpace account list with names blurred" loading="lazy"><figcaption>Accounts</figcaption></figure>
+      <figure><img src="/assets/app-backup.png" alt="MuseSpace backup screen" loading="lazy"><figcaption>Backup</figcaption></figure>
+    </div>
+  </section>
+  <section id="download">
+    <div class="download">
+      <h2>Download MuseSpace 1.6.0</h2>
+      <p>Get the Android app and bring all your Muse accounts together. Install the APK, sign in to each account once, and MuseSpace keeps them organized from there.</p>
+      <a class="btn" href="/MuseSpace-v1.6.0.apk" download>Download APK</a>
+      <p class="meta">Android &middot; Version 1.6.0 &middot; Package tech.musespace.app</p>
+    </div>
+  </section>
+</main>
+<footer id="support">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo.png" alt="MuseSpace logo" width="38" height="38">MuseSpace</a>
+        <p>Questions or feedback? Email <a class="mail" href="mailto:email@musespace.tech">email@musespace.tech</a> and we will get back to you.</p>
+      </div>
+      <div class="supported">
+        <span>Supported by</span>
+        <a href="https://www.cartesia.ai/startups" rel="noopener"><img src="/assets/cartesia-startups-primary.svg" alt="Cartesia Startups" width="332" height="34"></a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 MuseSpace. All rights reserved.</span>
+      <span>MuseSpace is an independent product and is not affiliated with Meta.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
