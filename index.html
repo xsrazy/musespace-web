@@ -10,9 +10,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://musespace.tech/">
 <meta name="theme-color" content="#071521">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MuseSpace">
 <meta property="og:title" content="MuseSpace - All your Muse accounts. One app.">
@@ -26,6 +24,7 @@
 <meta name="twitter:title" content="MuseSpace - All your Muse accounts. One app.">
 <meta name="twitter:description" content="Manage many Muse AI accounts from one Android app: switch accounts, track token balances and reset times, and back up your sessions.">
 <meta name="twitter:image" content="https://musespace.tech/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
@@ -35,10 +34,32 @@
 {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"MuseSpace","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","softwareVersion":"1.6.0","url":"https://musespace.tech/","downloadUrl":"https://musespace.tech/MuseSpace-v1.6.0.apk","image":"https://musespace.tech/assets/og-image.png","description":"Android app to manage many Muse AI accounts in one place: switch accounts, track token balances and reset times, back up and restore sessions, and control auto approve per account.","author":{"@type":"Organization","name":"MuseSpace","url":"https://musespace.tech/","email":"email@musespace.tech"}},{"@type":"Organization","name":"MuseSpace","url":"https://musespace.tech/","logo":"https://musespace.tech/assets/logo.png","email":"email@musespace.tech"}]}
 </script>
 <style>
+@font-face{font-family:'Inter';src:url('/assets/fonts/Inter.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 :root{--bg:#071521;--blue:#008BF5;--glass:rgba(255,255,255,.05);--stroke:rgba(255,255,255,.10);--mut:rgba(255,255,255,.64);--dim:rgba(255,255,255,.44)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#fff;background:radial-gradient(1000px 620px at 10% -6%,rgba(0,139,245,.16),transparent 60%),radial-gradient(1150px 720px at 90% 18%,rgba(0,139,245,.12),transparent 62%),radial-gradient(950px 620px at 50% 110%,rgba(0,139,245,.08),transparent 60%),linear-gradient(#071521,#05101B);background-color:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background-image:radial-gradient(rgba(127,196,251,.07) 1px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(1100px 700px at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(1100px 700px at 50% 0%,#000 30%,transparent 75%)}
+body::after{content:'';position:fixed;inset:-20% -10% auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(560px 360px at 22% 18%,rgba(0,139,245,.20),transparent 65%),radial-gradient(520px 340px at 80% 8%,rgba(0,139,245,.14),transparent 65%);animation:glow-drift 14s ease-in-out infinite alternate}
+@keyframes glow-drift{from{transform:translate3d(-14px,0,0);opacity:.85}to{transform:translate3d(14px,10px,0);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes chev-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.hero-logo{animation:rise .7s ease both,floaty 6s ease-in-out 1s infinite}
+.hero .kicker{animation:rise .7s .08s ease both}
+.hero h1{animation:rise .7s .16s ease both}
+.hero-sub{animation:rise .7s .24s ease both}
+.hero-actions{animation:rise .7s .32s ease both}
+.hero .meta-line{animation:rise .7s .4s ease both}
+.chev a{animation:chev-bob 2.4s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.btn,.nav-cta,.card,figure.shot,.nav-links a,.chev a{transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease}
+.btn:hover{box-shadow:0 14px 30px -8px rgba(0,139,245,.6)}
+.card:hover,figure.shot:hover{transform:translateY(-3px)}
+figure.shot img{transition:transform .4s ease}
+figure.shot:hover img{transform:scale(1.015)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 ::selection{background:rgba(0,139,245,.4)}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -143,25 +164,25 @@ footer{margin-top:100px;background:rgba(4,13,22,.6);border-top:1px solid rgba(25
 
   <section class="block" id="features">
     <div class="wrap">
-      <p class="eyebrow">Features</p>
-      <div class="sec-head"><h2>What it does</h2><p>Four things, done plainly. Nothing in the app asks you to hand your accounts to a server: sessions stay on your phone.</p></div>
+      <p class="eyebrow reveal">Features</p>
+      <div class="sec-head reveal"><h2>What it does</h2><p>Four things, done plainly. Nothing in the app asks you to hand your accounts to a server: sessions stay on your phone.</p></div>
       <div class="grid">
-        <article class="card">
+        <article class="card reveal">
           <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M18.5 15.4c1.6.8 2.6 2.3 3 4.6"/></svg></span>
           <h3>Many accounts, separate sessions</h3>
           <p>Add each Muse account once. Every account has its own cookies and storage, so accounts never overwrite each other. The account list groups them as pinned, active, asleep, or signed out, with search, labels, and photos to tell them apart.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
           <h3>Token balances and reset dates</h3>
           <p>Each account shows its remaining token balance and when it resets, plus the combined total across all accounts. Balances refresh once a day at 07:00 on your device, and again when you sign in or import a backup. Usage figures come from balance snapshots taken by the app, never from guesses.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
           <h3>Backup you can move</h3>
           <p>Export your accounts to a single backup file and import it on another phone. Tick Include sessions and the sessions travel inside the backup, encrypted with a password you set, so the new phone comes back signed in. Leave it unticked and the backup holds account details only.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
           <h3>Auto approve, off unless you turn it on</h3>
           <p>For accounts you choose, MuseSpace can approve routine permission cards on its own. It is off by default for every account, sensitive categories stay locked until you enable them yourself, and each decision is written to a log you can read.</p>
@@ -172,12 +193,12 @@ footer{margin-top:100px;background:rgba(4,13,22,.6);border-top:1px solid rgba(25
 
   <section class="block" id="screenshots">
     <div class="wrap">
-      <p class="eyebrow">Screens</p>
-      <div class="sec-head"><h2>Inside the app</h2><p>Dashboard, account list, and backup, as they look in version 1.6.0.</p></div>
+      <p class="eyebrow reveal">Screens</p>
+      <div class="sec-head reveal"><h2>Inside the app</h2><p>Dashboard, account list, and backup, as they look in version 1.6.0.</p></div>
       <div class="shots">
-        <figure class="shot"><img src="/assets/app-dashboard.png" alt="MuseSpace dashboard showing 171 accounts and a combined total of 5.301T tokens" width="1080" height="2460" loading="lazy"><figcaption>Dashboard</figcaption></figure>
-        <figure class="shot"><img src="/assets/app-accounts.png" alt="MuseSpace account list with per-account token balances" width="1080" height="2460" loading="lazy"><figcaption>Accounts</figcaption></figure>
-        <figure class="shot"><img src="/assets/app-backup.png" alt="MuseSpace backup screen with the Include sessions option" width="1080" height="2460" loading="lazy"><figcaption>Backup</figcaption></figure>
+        <figure class="shot reveal"><img src="/assets/app-dashboard.png" alt="MuseSpace dashboard showing 171 accounts and a combined total of 5.301T tokens" width="1080" height="2460" loading="lazy"><figcaption>Dashboard</figcaption></figure>
+        <figure class="shot reveal"><img src="/assets/app-accounts.png" alt="MuseSpace account list with per-account token balances" width="1080" height="2460" loading="lazy"><figcaption>Accounts</figcaption></figure>
+        <figure class="shot reveal"><img src="/assets/app-backup.png" alt="MuseSpace backup screen with the Include sessions option" width="1080" height="2460" loading="lazy"><figcaption>Backup</figcaption></figure>
       </div>
       <p class="note">Screens are rendered from the app code with example account data.</p>
     </div>
@@ -185,9 +206,9 @@ footer{margin-top:100px;background:rgba(4,13,22,.6);border-top:1px solid rgba(25
 
   <section class="block" id="download">
     <div class="wrap">
-      <p class="eyebrow">Download</p>
-      <div class="sec-head"><h2>Get MuseSpace</h2><p>Distributed as an APK from this site. Install it, sign in to each account once, and the app keeps them organized from there.</p></div>
-      <div class="download-card">
+      <p class="eyebrow reveal">Download</p>
+      <div class="sec-head reveal"><h2>Get MuseSpace</h2><p>Distributed as an APK from this site. Install it, sign in to each account once, and the app keeps them organized from there.</p></div>
+      <div class="download-card reveal">
         <dl class="specs">
           <div><dt>Version</dt><dd>1.6.0</dd></div>
           <div><dt>Platform</dt><dd>Android</dd></div>
@@ -217,5 +238,8 @@ footer{margin-top:100px;background:rgba(4,13,22,.6);border-top:1px solid rgba(25
     </div>
   </div>
 </footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});els.forEach(function(e,i){e.style.transitionDelay=(i%4)*60+'ms';io.observe(e)})})();
+</script>
 </body>
 </html>
